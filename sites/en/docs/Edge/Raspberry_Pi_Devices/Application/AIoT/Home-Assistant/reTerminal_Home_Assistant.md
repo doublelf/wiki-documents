@@ -66,7 +66,7 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="Method 1" label="Bullseye">
 
-## Let's build it
+## reTerminal 构建 Home Assistant
 
 :::note
 In some steps, if you are connected through Wi-Fi, you may lose connection. It is recommended to use a LAN connection instead.
@@ -234,6 +234,47 @@ The output will be as follows
 
 <center><img width={550} src="https://files.seeedstudio.com/wiki/Home-Assistant/7.png" /></center>
 
+## reTerminal DM 构建 Home Assistant
+
+- **Step 1.** Confirm Docker is available
+
+```bash
+docker --version
+sudo usermod -aG docker seeed   # Add the current user to the docker group
+```
+
+Once you've been added to the group, you must log out of SSH and log back in for the permissions to take effect — this is the step where people most often get stuck.
+
+- **Step 2.** Create a configuration directory
+
+```bash
+mkdir -p ~/homeassistant
+```
+
+All of HA's configuration and data are in this directory — to back up or migrate, just copy it.
+
+- **Step 3.** Start the Home Assistant container
+
+```bash
+docker run -d \
+  --name homeassistant \
+  --privileged \
+  --restart=unless-stopped \
+  -e TZ=Asia/Shanghai \
+  -v ~/homeassistant:/config \
+  -v /run/dbus:/run/dbus:ro \
+  --network=host \
+  ghcr.io/home-assistant/home-assistant:stable
+```
+
+--network=host allows HA to automatically discover devices on the local network, and --restart=unless-stopped ensures it starts automatically on boot.
+
+- **Step 4.** Initialization
+
+Wait 1–2 minutes; logs similar to the following indicate a successful startup
+
+<center><img width={550} src="https://files.seeedstudio.com/wiki/Home-Assistant/106.png" /></center>
+
 :::note
 
 If you encounter Wi-Fi connectivity issues after rebooting, follow these steps
@@ -333,6 +374,8 @@ After integrating smart lights, temperature, humidity sensors, CCTV and more, a 
 
 :::note
 During the HA installation process, we tested using wireless connectivity.
+
+This process applies to both the reTerminal and reTerminal DM models.
 :::
 
 ## Home Assistant Supervised Installation - Bookworm
